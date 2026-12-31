@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="720" viewBox="0 0 920 720" role="img" aria-labelledby="title desc">
+  <title id="title">AIUsageBridge preview</title>
+  <desc id="desc">Menu bar label showing Codex, Claude and Antigravity quota, with an open quota popover.</desc>
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="18" flood-color="#1f2937" flood-opacity="0.16"/>
+    </filter>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef4ff"/>
+      <stop offset="1" stop-color="#f8f1ff"/>
+    </linearGradient>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .muted { fill: #6b7280; }
+    .small { font-size: 12px; }
+    .label { font-size: 14px; font-weight: 600; }
+    .value { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .card-title { font-size: 16px; font-weight: 700; fill: #111827; }
+    .row { font-size: 13px; font-weight: 600; fill: #1f2937; }
+  </style>
+
+  <rect width="920" height="720" rx="26" fill="url(#bg)"/>
+
+  <!-- Menu bar -->
+  <rect x="24" y="24" width="872" height="44" rx="14" fill="#1f2328"/>
+  <circle cx="46" cy="46" r="5" fill="#ffffff" opacity="0.55"/>
+  <circle cx="62" cy="46" r="5" fill="#ffffff" opacity="0.28"/>
+  <circle cx="78" cy="46" r="5" fill="#ffffff" opacity="0.28"/>
+  <g class="label">
+    <text x="450" y="51" fill="#35c26a">GPT</text>
+    <text x="490" y="51" fill="#35c26a">98%</text>
+    <text x="526" y="51" fill="#9ca3af">·</text>
+    <text x="542" y="51" fill="#ef5350">3%</text>
+    <text x="576" y="51" fill="#9ca3af">|</text>
+    <text x="595" y="51" fill="#e39a5c">CL</text>
+    <text x="626" y="51" fill="#ef5350">14%</text>
+    <text x="665" y="51" fill="#9ca3af">·</text>
+    <text x="681" y="51" fill="#e39a5c">37%</text>
+    <text x="715" y="51" fill="#9ca3af">|</text>
+    <text x="734" y="51" fill="#78a6fa">AG</text>
+    <text x="765" y="51" fill="#78a6fa">55%</text>
+    <text x="801" y="51" fill="#9ca3af">·</text>
+    <text x="817" y="51" fill="#ef5350">19%</text>
+  </g>
+
+  <!-- Popover -->
+  <g filter="url(#shadow)">
+    <rect x="246" y="92" width="428" height="600" rx="18" fill="#ffffff" stroke="#e5e7eb"/>
+  </g>
+  <text x="272" y="128" class="card-title">Remaining quota</text>
+  <text x="648" y="127" text-anchor="end" class="small muted">every 60 s</text>
+
+  <!-- Codex -->
+  <g transform="translate(272 150)">
+    <circle cx="8" cy="8" r="6" fill="#218c45"/>
+    <text x="22" y="13" class="card-title" style="font-size:15px">Codex</text>
+    <text x="376" y="13" text-anchor="end" class="small muted">Updated just now</text>
+    <text x="0" y="42" class="row">5-hour</text>
+    <text x="376" y="42" text-anchor="end" class="value" fill="#218c45">98%</text>
+    <rect x="0" y="51" width="376" height="7" rx="3.5" fill="#e5e7eb"/>
+    <rect x="0" y="51" width="368.5" height="7" rx="3.5" fill="#218c45"/>
+    <text x="0" y="82" class="small muted">Resets 18:40 · in 2 h 15 m</text>
+    <text x="0" y="108" class="row">Weekly</text>
+    <text x="376" y="108" text-anchor="end" class="value" fill="#cc2924">3%</text>
+    <rect x="0" y="117" width="376" height="7" rx="3.5" fill="#e5e7eb"/>
+    <rect x="0" y="117" width="11.3" height="7" rx="3.5" fill="#cc2924"/>
+    <text x="0" y="148" class="small muted">Resets Mon 09:00 · in 3 d 17 h</text>
+  </g>
+
+  <line x1="272" y1="314" x2="648" y2="314" stroke="#e5e7eb"/>
+
+  <!-- Claude -->
+  <g transform="translate(272 330)">
+    <circle cx="8" cy="8" r="6" fill="#c2752e"/>
+    <text x="22" y="13" class="card-title" style="font-size:15px">Claude</text>
+    <text x="376" y="13" text-anchor="end" class="small muted">Updated 1 min ago</text>
+    <text x="0" y="42" class="row">5-hour</text>
+    <text x="376" y="42" text-anchor="end" class="value" fill="#cc2924">14%</text>
+    <rect x="0" y="51" width="376" height="7" rx="3.5" fill="#e5e7eb"/>
+    <rect x="0" y="51" width="52.6" height="7" rx="3.5" fill="#cc2924"/>
+    <text x="0" y="82" class="small muted">Resets 19:05 · in 2 h 40 m</text>
+    <text x="0" y="108" class="row">Weekly</text>
+    <text x="376" y="108" text-anchor="end" class="value" fill="#c2752e">37%</text>
+    <rect x="0" y="117" width="376" height="7" rx="3.5" fill="#e5e7eb"/>
+    <rect x="0" y="117" width="139.1" height="7" rx="3.5" fill="#c2752e"/>
+    <text x="0" y="148" class="small muted">Resets Thu 14:20 · in 5 d 22 h</text>
+  </g>
+
+  <line x1="272" y1="494" x2="648" y2="494" stroke="#e5e7eb"/>
+
+  <!-- Antigravity -->
+  <g transform="translate(272 510)">
+    <circle cx="8" cy="8" r="6" fill="#386bd1"/>
+    <text x="22" y="13" class="card-title" style="font-size:15px">Antigravity</text>
+    <text x="376" y="13" text-anchor="end" class="small muted">Updated just now</text>
+    <text x="0" y="42" class="row">5-hour</text>
+    <text x="376" y="42" text-anchor="end" class="value" fill="#386bd1">55%</text>
+    <rect x="0" y="51" width="376" height="7" rx="3.5" fill="#e5e7eb"/>
+    <rect x="0" y="51" width="206.8" height="7" rx="3.5" fill="#386bd1"/>
+    <text x="0" y="82" class="small muted">Resets 20:10 · in 3 h 45 m</text>
+    <text x="0" y="108" class="row">Weekly</text>
+    <text x="376" y="108" text-anchor="end" class="value" fill="#cc2924">19%</text>
+    <rect x="0" y="117" width="376" height="7" rx="3.5" fill="#e5e7eb"/>
+    <rect x="0" y="117" width="71.4" height="7" rx="3.5" fill="#cc2924"/>
+    <text x="0" y="148" class="small muted">Resets Sun 12:00 · in 6 d 19 h</text>
+  </g>
+</svg>

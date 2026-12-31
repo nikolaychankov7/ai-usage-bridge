@@ -1,0 +1,95 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - name: Verify
+        run: |
+          test -z "$(gofmt -l .)"
+          go mod verify
+          go test ./...
+          go vet ./...
+          macos/AIUsageBridge/check.sh
+          for script in scripts/*.sh macos/AIUsageBridge/*.sh; do
+            sh -n "$script" || exit 1
+          done
+
+      - name: Package
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            scripts/package-release.sh dist "$GITHUB_REF_NAME"
+          else
+            scripts/package-release.sh dist
+          fi
+
+      - name: Smoke-test installation and update recovery
+        run: |
+          (cd dist && shasum -a 256 -c AIUsageBridge-macos-universal.zip.sha256)
+          stage=$(mktemp -d)
+          trap 'rm -rf "$stage"' EXIT
+          export AI_USAGE_BRIDGE_APP_DIR="$stage/Applications"
+          export AI_USAGE_BRIDGE_LAUNCH_AGENTS_DIR="$stage/LaunchAgents"
+          cp dist/AIUsageBridge-macos-universal.zip "$stage/quarantined.zip"
+          xattr -w com.apple.quarantine '0081;00000000;;' "$stage/quarantined.zip"
+          sh dist/install.sh --archive "$stage/quarantined.zip" --no-login --yes
+          app="$AI_USAGE_BRIDGE_APP_DIR/AIUsageBridge.app"
+          test -x "$app/Contents/MacOS/AIUsageBridge"
+          if xattr -p com.apple.quarantine "$app" 2>/dev/null; then exit 1; fi
+          pending="$AI_USAGE_BRIDGE_APP_DIR/.AIUsageBridge.update"
+          mkdir "$pending"
+          mv "$app" "$pending/"
+          sh dist/update.sh --archive dist/AIUsageBridge-macos-universal.zip --yes
+          test -x "$app/Contents/MacOS/AIUsageBridge"
+          test ! -e "$pending"
+          scripts/uninstall.sh --yes
+          test ! -e "$app"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AIUsageBridge-macos-universal
+          path: dist/*
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: AIUsageBridge-macos-universal
+          path: dist
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set --
+          case "$GITHUB_REF_NAME" in *-*) set -- --prerelease ;; esac
+          gh release create "$GITHUB_REF_NAME" \
+            dist/AIUsageBridge-macos-universal.zip \
+            dist/AIUsageBridge-macos-universal.zip.sha256 \
+            dist/install.sh \
+            dist/update.sh \
+            --repo "$GITHUB_REPOSITORY" \
+            --verify-tag \
+            --title "$GITHUB_REF_NAME" \
+            --generate-notes "$@"
