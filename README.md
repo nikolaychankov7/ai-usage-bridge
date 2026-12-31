@@ -20,6 +20,8 @@
   times, live countdowns and the last time each provider was checked.
 - **See when a reading is old.** Grayed-out values show the last known quota and
   when it was checked.
+- **Pay-per-use accounts too.** With an API key or cloud account there is no quota
+  to count down, so the popover shows **Pay per use · no limits**.
 
 ```
 GPT 98% · 3%  |  CL 14% · 37%  |  AG 55% · 19%
