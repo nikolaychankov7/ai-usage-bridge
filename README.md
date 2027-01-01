@@ -67,7 +67,15 @@ the release's `install.sh`, or unzip it, move **AIUsageBridge.app** to
 > signed in.
 
 See the [menu bar guide](docs/menubar.md#install-and-build) for details and
-uninstalling.
+troubleshooting. If the menu bar shows `AI —`, open the popover to check whether
+a CLI is unavailable, signed out, or unable to report quota.
+
+### Uninstall
+
+Quit AIUsageBridge. If your [release](https://github.com/nikolaychankov7/ai-usage-bridge/releases)
+lists `uninstall.sh` under **Assets**, download it and run `sh uninstall.sh`
+from the download folder. For releases without that asset, see the
+[uninstall guide](docs/menubar.md#uninstall).
 
 ---
 

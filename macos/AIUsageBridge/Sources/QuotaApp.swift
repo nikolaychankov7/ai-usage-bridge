@@ -363,6 +363,10 @@ private struct PopoverContent: View {
                         .font(.caption).foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
+                ForEach(view.connectionDetails, id: \.self) { detail in
+                    Text(detail).font(.caption).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 ForEach(connected(view), id: \.kind) { item in
                     ProviderSection(view: item.view, provider: item.kind, now: now)
                     Divider()

@@ -127,6 +127,23 @@ check(!connection("Claude Code", "unknown", "unavailable").claude.connected, "mi
 check(connection("Claude Code", "unknown", "unavailable", reader: "retrying (timeout)").claude.connected, "a failing Claude reader stays visible")
 check(connection("Claude Code", "unknown", "unavailable", reader: "stopped (unexpected_inference)").claude.connected, "a stopped Claude reader stays visible")
 check(!connection("Claude Code", "unknown", "no_session", reader: "retrying (not_signed_in)").claude.connected, "signed-out Claude is hidden")
+
+let disconnected = """
+{"version":1,"written_at":"\(at(-5))","claude_reader":"retrying (not_signed_in)","providers":[
+  {"provider":"Codex","status":"unknown","capability":"native","reason":"unavailable"},
+  {"provider":"Claude Code","status":"unknown","capability":"native","reason":"no_session"},
+  {"provider":"Antigravity","status":"unknown","capability":"unsupported_in_this_release","reason":"source_unsupported"}]}
+"""
+view = evaluate(decodeSnapshot(Data(disconnected.utf8)), now: now)
+check(view.banner == "No connected providers.", "the empty banner does not assume a missing sign-in")
+check(view.connectionDetails == [
+    "Codex: CLI not found or unavailable.",
+    "Claude: Sign in with claude auth login.",
+    "Antigravity: This CLI or account does not report quota."
+], "the empty popover distinguishes an unavailable CLI, a missing session, and unsupported quota")
+check(evaluate(decodeSnapshot(ok), now: now).connectionDetails.isEmpty, "a normal reading has no setup messages")
+check(evaluate(.failed(.missing), now: now).connectionDetails.isEmpty, "a missing snapshot does not imply missing CLIs")
+
 view = connection("Claude Code", "unknown", "pay_per_use", reader: "retrying (pay_per_use)")
 check(view.claude.connected && view.claude.payPerUse && view.claude.note == nil && view.banner == nil, "a pay-per-use sign-in is shown without quota or a warning")
 check(!evaluate(.failed(.missing), now: now).claude.connected, "no cards before the first reading")

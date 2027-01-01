@@ -4,10 +4,15 @@
 set -eu
 . "$(dirname -- "$0")/lib.sh"
 
+usage() {
+    printf 'Usage: uninstall.sh [--yes]\n'
+}
+
 while [ "$#" -gt 0 ]; do
     case "$1" in
         --yes) assume_yes=1; shift ;;
-        *) printf 'Usage: %s [--yes]\n' "$0" >&2; exit 2 ;;
+        -h | --help) usage; exit 0 ;;
+        *) usage >&2; exit 2 ;;
     esac
 done
 

@@ -28,7 +28,7 @@ ditto -c -k --sequesterRsrc --keepParent "$stage/AIUsageBridge.app" "$stage/$arc
 )
 # Inline the shared functions so the release scripts are self-contained. Wrap
 # them in a function so a piped download that is cut off runs nothing.
-for script in install.sh update.sh; do
+for script in install.sh update.sh uninstall.sh; do
     {
         printf '#!/bin/sh\nmain() {\n'
         sed -e '/^\. .*\/lib\.sh"$/r '"$here/lib.sh" -e '/^\. .*\/lib\.sh"$/d' \
@@ -40,5 +40,5 @@ for script in install.sh update.sh; do
     sh "$stage/$script" --help >/dev/null
 done
 mkdir -p "$out"
-mv -f "$stage/$archive" "$stage/$archive.sha256" "$stage/install.sh" "$stage/update.sh" "$out/"
+mv -f "$stage/$archive" "$stage/$archive.sha256" "$stage/install.sh" "$stage/update.sh" "$stage/uninstall.sh" "$out/"
 printf 'Packaged %s\n' "$out/$archive"
