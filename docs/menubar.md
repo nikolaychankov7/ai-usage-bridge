@@ -99,12 +99,16 @@ macos/AIUsageBridge/check.sh
 
 ### Uninstall
 
-Quit AIUsageBridge and open the [GitHub Releases page](https://github.com/nikolaychankov7/ai-usage-bridge/releases).
+Quit AIUsageBridge, then run:
 
-- If your release lists `uninstall.sh` under **Assets**, download it and run
-  `sh uninstall.sh` from the download folder.
-- Otherwise, download **Source code (zip)** from that release and unzip it. In
-  Terminal, go to the extracted folder and run `sh scripts/uninstall.sh`.
+```sh
+curl -fsSL https://github.com/nikolaychankov7/ai-usage-bridge/releases/latest/download/uninstall.sh | sh
+```
+
+You can also download `uninstall.sh` from the
+[latest release](https://github.com/nikolaychankov7/ai-usage-bridge/releases/latest)
+and run `sh uninstall.sh` from the download folder. From a source checkout, run
+`sh scripts/uninstall.sh`.
 
 The script removes the app and its LaunchAgent after confirmation and keeps
 saved quota readings and rollback copies.

@@ -72,10 +72,14 @@ a CLI is unavailable, signed out, or unable to report quota.
 
 ### Uninstall
 
-Quit AIUsageBridge. If your [release](https://github.com/nikolaychankov7/ai-usage-bridge/releases)
-lists `uninstall.sh` under **Assets**, download it and run `sh uninstall.sh`
-from the download folder. For releases without that asset, see the
-[uninstall guide](docs/menubar.md#uninstall).
+Quit AIUsageBridge, then run:
+
+```sh
+curl -fsSL https://github.com/nikolaychankov7/ai-usage-bridge/releases/latest/download/uninstall.sh | sh
+```
+
+It asks before removing the app and its login item. See the
+[uninstall guide](docs/menubar.md#uninstall) for what it keeps.
 
 ---
 
