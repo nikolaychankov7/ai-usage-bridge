@@ -55,8 +55,8 @@ label in a single color. Colors adapt to light and dark appearances.
 
 After a release is published, GitHub Releases contains a universal
 (`arm64` + `x86_64`) app bundle as `AIUsageBridge-macos-universal.zip`,
-its `.sha256` checksum, and standalone `install.sh`, `update.sh`, and
-`uninstall.sh` scripts. Installing doesn't require Go, Xcode or a source checkout:
+its `.sha256` checksum, and standalone `install.sh` and `update.sh` scripts.
+Installing doesn't require Go, Xcode or a source checkout:
 
 ```sh
 curl -fsSL https://github.com/nikolaychankov7/ai-usage-bridge/releases/latest/download/install.sh | sh
@@ -86,15 +86,6 @@ and keeps a rollback copy. If the machine or update process stops mid-update,
 rerunning `update.sh` restores the previous app before trying the update again.
 Quit and reopen a manually started copy after updating. If the old copy was
 blocked by macOS, close its warning; macOS can keep blocking that location.
-To uninstall without a source checkout, quit the app and run:
-
-```sh
-curl -fsSL https://github.com/nikolaychankov7/ai-usage-bridge/releases/latest/download/uninstall.sh | sh
-```
-
-You can also download `uninstall.sh` from the release and run `sh uninstall.sh`.
-It removes the app and its LaunchAgent after confirmation and keeps local state
-and rollback copies.
 
 Maintainers package a release with `scripts/package-release.sh dist`; the
 GitHub Actions workflow builds and tests pull requests, and publishes the assets
@@ -105,6 +96,18 @@ when a `v*` tag is pushed. Building locally needs the macOS command line tools
 macos/AIUsageBridge/build.sh /tmp/AIUsageBridge.app
 macos/AIUsageBridge/check.sh
 ```
+
+### Uninstall
+
+Quit AIUsageBridge and open the [GitHub Releases page](https://github.com/nikolaychankov7/ai-usage-bridge/releases).
+
+- If your release lists `uninstall.sh` under **Assets**, download it and run
+  `sh uninstall.sh` from the download folder.
+- Otherwise, download **Source code (zip)** from that release and unzip it. In
+  Terminal, go to the extracted folder and run `sh scripts/uninstall.sh`.
+
+The script removes the app and its LaunchAgent after confirmation and keeps
+saved quota readings and rollback copies.
 
 ## Limitations
 
