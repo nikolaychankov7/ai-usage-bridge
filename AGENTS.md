@@ -89,7 +89,7 @@ open /tmp/AIUsageBridge.app
 `build.sh` cross-compiles the helper for `arm64` and `x86_64`, compiles the
 Swift app for both architectures, combines them with `lipo`, and ad-hoc signs
 the helper and bundle. `package-release.sh` produces the zip, its `.sha256`,
-and self-contained copies of `install.sh` and `update.sh`.
+and self-contained copies of `install.sh`, `update.sh`, and `uninstall.sh`.
 
 ## Verification
 
@@ -127,12 +127,14 @@ every `launchctl` call.
 
 ## Packaging and releases
 
-- `.github/workflows/release.yml` runs on `v*` tags and manual dispatch.
-  Tags such as `v1.2.3` set the bundle version and publish a GitHub Release;
-  a suffix such as `-rc.1` publishes a prerelease. Manual dispatch from a
-  branch builds the artifact without publishing.
+- `.github/workflows/release.yml` runs checks, packaging, and installation
+  smoke tests on pull requests, `v*` tags, and manual dispatch. Tags such as
+  `v1.2.3` set the bundle version and publish a GitHub Release; a suffix such
+  as `-rc.1` publishes a prerelease. Manual dispatch from a branch builds the
+  artifact without publishing.
 - Release assets: `AIUsageBridge-macos-universal.zip`,
-  `AIUsageBridge-macos-universal.zip.sha256`, `install.sh`, `update.sh`.
+  `AIUsageBridge-macos-universal.zip.sha256`, `install.sh`, `update.sh`,
+  `uninstall.sh`.
 - The installer and updater download release assets with `curl`, or `gh` when the
   repository is private, verify the checksum with `shasum -a 256`, verify bundle
   signatures with `codesign`, and install into `/Applications`. An existing

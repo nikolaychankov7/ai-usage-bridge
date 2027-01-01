@@ -11,10 +11,11 @@ Each provider pair is the five-hour window first, then the weekly window.
 Only connected providers appear; one is hidden when its CLI is missing, signed
 out, or has no quota command. A failed read stays visible. An API key or cloud
 account shows **Pay per use · no limits** in the popover and stays out of the
-label. With nothing to show, the label is `AI —`. Clicking it opens a popover with the same provider cards, each
-showing a bar, percentage, reset time and countdown, plus when that provider was
-last observed. A **Refresh** button asks the helper to attempt an early Claude
-read; **Quit** exits the app.
+label. With nothing to show, the label is `AI —`. When no provider is connected,
+the popover distinguishes an unavailable CLI, a missing sign-in, and a CLI or
+account that does not report quota. Connected providers have cards with a bar,
+percentage, reset time, countdown, and last observation time. **Refresh** asks
+the helper to attempt an early Claude read; **Quit** exits the app.
 
 ## Data flow
 
@@ -54,8 +55,8 @@ label in a single color. Colors adapt to light and dark appearances.
 
 After a release is published, GitHub Releases contains a universal
 (`arm64` + `x86_64`) app bundle as `AIUsageBridge-macos-universal.zip`,
-its `.sha256` checksum, `install.sh` and `update.sh`. Installing doesn't require
-Go, Xcode or a source checkout:
+its `.sha256` checksum, and standalone `install.sh`, `update.sh`, and
+`uninstall.sh` scripts. Installing doesn't require Go, Xcode or a source checkout:
 
 ```sh
 curl -fsSL https://github.com/nikolaychankov7/ai-usage-bridge/releases/latest/download/install.sh | sh
@@ -85,12 +86,19 @@ and keeps a rollback copy. If the machine or update process stops mid-update,
 rerunning `update.sh` restores the previous app before trying the update again.
 Quit and reopen a manually started copy after updating. If the old copy was
 blocked by macOS, close its warning; macOS can keep blocking that location.
-`scripts/uninstall.sh` removes the app and its LaunchAgent but keeps local
-state and rollback copies.
+To uninstall without a source checkout, quit the app and run:
+
+```sh
+curl -fsSL https://github.com/nikolaychankov7/ai-usage-bridge/releases/latest/download/uninstall.sh | sh
+```
+
+You can also download `uninstall.sh` from the release and run `sh uninstall.sh`.
+It removes the app and its LaunchAgent after confirmation and keeps local state
+and rollback copies.
 
 Maintainers package a release with `scripts/package-release.sh dist`; the
-GitHub Actions release workflow builds, tests and attaches the assets when a
-`v*` tag is pushed. Building locally needs the macOS command line tools
+GitHub Actions workflow builds and tests pull requests, and publishes the assets
+when a `v*` tag is pushed. Building locally needs the macOS command line tools
 (`swiftc`, `lipo`, `codesign`) plus Go 1.26+:
 
 ```sh

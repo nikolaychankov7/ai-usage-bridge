@@ -263,7 +263,7 @@ struct ProviderView: Equatable {
     var week: WindowState
     /// Why nothing is shown, or the reader state worth showing.
     var note: String?
-    /// False hides the provider. A failed read stays visible.
+    /// False hides the quota card. A failed read keeps its card visible.
     var connected = true
     /// The sign-in is billed by usage, so there is no quota to show.
     var payPerUse = false
@@ -275,6 +275,14 @@ struct QuotaView: Equatable {
     var antigravity: ProviderView
     /// Why nothing can be shown, or when the last update is too old.
     var banner: String?
+
+    var connectionDetails: [String] {
+        let providers = [codex, claude, antigravity]
+        guard !providers.contains(where: \.connected) else { return [] }
+        return providers.compactMap { provider in
+            provider.note.map { "\(provider.name): \($0)" }
+        }
+    }
 }
 
 let lowRemaining = 20.0
@@ -345,32 +353,29 @@ func reasonText(_ reason: String?) -> String? {
     }
 }
 
-/// Whether the CLI is installed, signed in and able to report quota.
-func isConnected(_ provider: Snapshot.Provider, readerNote: String?) -> Bool {
-    if provider.capability == "unsupported_in_this_release" { return false }
+func evaluate(_ provider: Snapshot.Provider?, name: String, signInCommand: String, readerNote: String?, now: Date) -> ProviderView {
+    var view = ProviderView(name: name, observedAt: nil, five: .unavailable("No reading"), week: .unavailable("No reading"), note: nil, connected: false)
+    guard let provider else { return view }
     switch provider.reason {
-    case "no_session", "source_unsupported": return false
-    // The Claude reader also uses this code for its own failures.
-    case "unavailable": return readerNote != nil
-    default: return true
-    }
-}
-
-func evaluate(_ provider: Snapshot.Provider?, name: String, readerNote: String?, now: Date) -> ProviderView {
-    var view = ProviderView(name: name, observedAt: nil, five: .unavailable("No reading"), week: .unavailable("No reading"), note: nil)
-    guard let provider else {
-        view.note = "Not in the snapshot"
+    case "no_session":
+        view.note = "Sign in with \(signInCommand)."
         return view
-    }
-    view.connected = isConnected(provider, readerNote: readerNote)
-    if provider.reason == "pay_per_use" {
-        view.payPerUse = true
+    case "source_unsupported":
+        view.note = "This CLI or account does not report quota."
         return view
+    // The Claude reader also uses this code for its own failures; keep those visible.
+    case "unavailable" where readerNote == nil:
+        view.note = "CLI not found or unavailable."
+        return view
+    default: break
     }
     if provider.capability == "unsupported_in_this_release" {
-        view.note = "Not enabled"
-        view.five = .unavailable("Not enabled")
-        view.week = .unavailable("Not enabled")
+        view.note = "Quota is not supported in this release."
+        return view
+    }
+    view.connected = true
+    if provider.reason == "pay_per_use" {
+        view.payPerUse = true
         return view
     }
     if let seen = provider.observedAt, seen != .distantPast, seen <= now.addingTimeInterval(5) { view.observedAt = seen }
@@ -416,12 +421,12 @@ func evaluate(_ loaded: Loaded, now: Date) -> QuotaView {
             banner = "Quota has not updated since " + clockText(snapshot.writtenAt)
         }
         var view = QuotaView(
-            codex: evaluate(find("Codex"), name: "Codex", readerNote: nil, now: now),
-            claude: evaluate(find("Claude Code"), name: "Claude", readerNote: snapshot.claudeReader, now: now),
-            antigravity: evaluate(find("Antigravity"), name: "Antigravity", readerNote: nil, now: now),
+            codex: evaluate(find("Codex"), name: "Codex", signInCommand: "codex login", readerNote: nil, now: now),
+            claude: evaluate(find("Claude Code"), name: "Claude", signInCommand: "claude auth login", readerNote: snapshot.claudeReader, now: now),
+            antigravity: evaluate(find("Antigravity"), name: "Antigravity", signInCommand: "agy login", readerNote: nil, now: now),
             banner: banner)
         if banner == nil, ![view.codex, view.claude, view.antigravity].contains(where: \.connected) {
-            view.banner = "No connected providers. Sign in to Codex, Claude Code or Antigravity."
+            view.banner = "No connected providers."
         }
         return view
     }

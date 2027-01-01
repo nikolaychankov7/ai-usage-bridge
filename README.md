@@ -67,7 +67,19 @@ the release's `install.sh`, or unzip it, move **AIUsageBridge.app** to
 > signed in.
 
 See the [menu bar guide](docs/menubar.md#install-and-build) for details and
-uninstalling.
+troubleshooting. If the menu bar shows `AI —`, open the popover to check whether
+a CLI is unavailable, signed out, or unable to report quota.
+
+### Uninstall
+
+Quit AIUsageBridge, then run:
+
+```sh
+curl -fsSL https://github.com/nikolaychankov7/ai-usage-bridge/releases/latest/download/uninstall.sh | sh
+```
+
+The script asks before removing the app and its login item. Saved quota readings
+and rollback copies stay on your Mac.
 
 ---
 
